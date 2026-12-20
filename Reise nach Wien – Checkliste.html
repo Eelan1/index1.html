@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reise nach Wien – Checkliste</title>
+<meta name="claude:search" content="Reise-Checkliste für eine Schulreise mit Praktikum nach Wien. Notrufnummern zum direkten Anrufen, Adressen mit Kartenlink, ausfüllbare Kontaktdaten und eine abhakbare Packliste. Nur auf Deutsch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--ink:#14213d;--muted:#5b6578;--red:#c8102e;--red-ink:#fff;--line:#d5dae3;--ok:#1f7a4d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#17233a;--ink:#eef1f7;--muted:#a3adc2;--red:#ff5a6e;--red-ink:#1a0509;--line:#2b3a57;--ok:#5fd59a}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#17233a;--ink:#eef1f7;--muted:#a3adc2;--red:#ff5a6e;--red-ink:#1a0509;--line:#2b3a57;--ok:#5fd59a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;font-weight:800;margin:12px 0 6px}
+h2{font-size:1.3rem;margin:36px 0 12px}
+.ar{color:var(--muted);font-size:.95em}
+.sub{color:var(--muted);margin:0 0 8px}
+.sos{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--red);color:var(--red-ink);padding:16px 18px;border-radius:6px;text-decoration:none;font-weight:800;font-size:1.25rem;margin:20px 0}
+.sos span{font-weight:400;font-size:.95rem}
+.sos b{font-size:2.2rem}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.num a{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--red);padding:12px 14px;text-decoration:none;color:var(--ink);border-radius:4px}
+.num b{font-size:1.6rem;min-width:3.4rem;color:var(--red)}
+.num small{display:block;color:var(--muted)}
+.field{background:var(--surface);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;border-radius:4px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px}
+input[type=text],input[type=tel],input[type=date],input[type=time]{flex:1;min-width:0;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;white-space:nowrap}
+.btn[aria-disabled=true]{opacity:.3;pointer-events:none}
+.places a{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink);border-radius:4px}
+.places small{color:var(--muted);display:block}
+.places .go{color:var(--red);font-weight:600;white-space:nowrap}
+.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px;border-radius:4px;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--muted)}
+.note{border-left:5px solid var(--ok);background:var(--surface);padding:12px 14px;margin-top:20px;border-radius:4px}
+.bud{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px}
+.bud .left small{color:var(--muted);display:block}
+.bud .left b{font-size:2.6rem;line-height:1.1;color:var(--ok)}
+.bud .left b.neg{color:var(--red)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bud button{font:inherit;cursor:pointer;border:0;border-radius:4px;padding:12px 16px;font-weight:600;background:var(--red);color:var(--red-ink)}
+.bud button.alt{background:var(--ink);color:var(--bg)}
+.bud .row{margin-bottom:8px}
+.bud .row button{flex:1}
+#hist{list-style:none;margin:12px 0 0;padding:0}
+#hist li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+#hist .d{flex:1;min-width:0;overflow-wrap:anywhere}
+#hist small{color:var(--muted);display:block}
+#hist b{white-space:nowrap}
+#hist button{padding:6px 10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer;padding:10px 14px}
+.em{background:var(--surface);border:3px solid var(--red);border-radius:4px;padding:16px;margin-bottom:12px}
+.em dt{color:var(--muted);font-size:.9rem}
+.em dd{margin:0 0 10px;font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}
+#plist .day{font-weight:800;margin:16px 0 4px}
+#plist .it{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+#plist .t{min-width:3.2rem;font-weight:600;color:var(--red)}
+#plist .d{flex:1;min-width:0;overflow-wrap:anywhere}
+#plist small{color:var(--muted);display:block}
+#plist .it .btn{padding:8px 12px}
+#plist button{font:inherit;cursor:pointer;padding:6px 10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400;border-radius:4px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Reise nach Wien</h1>
+<p class="sub">Notrufe, Kontakte und Packliste an einem Ort.</p>
+
+<a class="sos" href="tel:112"><div>112 Euronotruf<br><span>Rund um die Uhr erreichbar</span></div><b>Anrufen</b></a>
+
+<h2>Notrufnummern in Wien</h2>
+<div class="num">
+<a href="tel:133"><b>133</b><div>Polizei<small>Unfälle, Diebstahl, Bedrohung</small></div></a>
+<a href="tel:144"><b>144</b><div>Rettung<small>Medizinische Notfälle</small></div></a>
+<a href="tel:122"><b>122</b><div>Feuerwehr<small>Brände und Rettungsfälle</small></div></a>
+<a href="tel:141"><b>141</b><div>Ärztefunkdienst<small>Ärztliche Beratung nachts und am Wochenende</small></div></a>
+<a href="tel:1450"><b>1450</b><div>Gesundheitsberatung<small>Sofortige Beratung am Telefon</small></div></a>
+</div>
+
+<h2>Reiseplan</h2>
+<div class="bud">
+<div class="row"><input id="pd" type="date" aria-label="Datum"><input id="pt" type="time" aria-label="Uhrzeit"></div>
+<div class="row"><input id="pn" type="text" placeholder="Was? z. B. Zug nach Wien" aria-label="Was"></div>
+<div class="row"><input id="pp" type="text" placeholder="Ort oder Adresse (für die Karte)" aria-label="Ort"></div>
+<div class="row"><button id="padd" type="button">Eintrag hinzufügen</button></div>
+<div id="plist"></div>
+</div>
+
+<h2>Reisekasse</h2>
+<div class="bud">
+<div class="left"><small>Übrig von 1.400 €</small><b id="left">1.400,00 €</b></div>
+<div class="quick" id="quick"></div>
+<div class="row"><input id="amt" type="text" inputmode="decimal" placeholder="Betrag in €" aria-label="Betrag in Euro"><input id="note" type="text" placeholder="Wofür? (optional)" aria-label="Wofür"></div>
+<div class="row"><button id="sub" type="button">Abziehen</button><button id="plus" type="button" class="alt">Hinzufügen</button></div>
+<ul id="hist"></ul>
+</div>
+
+<h2>Verkehr in Wien</h2>
+<div class="places">
+<a target="_blank" rel="noopener" href="https://www.wienerlinien.at"><div>Wiener Linien<small>Fahrplan, Tickets und die App WienMobil</small></div><span class="go">Öffnen</span></a>
+<a target="_blank" rel="noopener" href="https://www.oebb.at"><div>ÖBB<small>Zugverbindungen und Tickets</small></div><span class="go">Öffnen</span></a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=U-Bahn+Station+in+meiner+N%C3%A4he+Wien"><div>Haltestelle in meiner Nähe<small>U-Bahn, Straßenbahn und Bus</small></div><span class="go">Karte</span></a>
+</div>
+<div class="note">Kaufe dein Ticket vor der Fahrt. Papiertickets musst du vor dem Einsteigen entwerten. Nimm den Schülerausweis mit und frage nach Ermäßigungen. Aktuelle Preise findest du auf wienerlinien.at.</div>
+
+<h2>Meine Daten</h2>
+<p class="sub">Deine Eingaben bleiben nur auf deinem Gerät. Andere Personen sehen sie nicht. Telefonnummern werden zum Anrufknopf, Adressen zum Kartenknopf.</p>
+<div id="fields"></div>
+<p><button id="reset" class="btn" type="button" style="padding:10px 14px;border:0;font:inherit;cursor:pointer">Meine Daten löschen</button></p>
+
+<h2>Notfallprofil</h2>
+<p class="sub">Für den Fall, dass du nicht sprechen kannst. Die Angaben bleiben nur auf deinem Gerät.</p>
+<div id="med"></div>
+<p><button id="emBtn" class="btn" type="button">Notfallansicht öffnen</button></p>
+<div id="emView" class="em" hidden></div>
+
+<h2>Wichtige Orte</h2>
+<div class="places">
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Wien+Hauptbahnhof"><div>Wien Hauptbahnhof<small>Ankunft mit dem Zug</small></div><span class="go">Karte</span></a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Flughafen+Wien-Schwechat"><div>Flughafen Wien-Schwechat<small>Ankunft mit dem Flugzeug</small></div><span class="go">Karte</span></a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=AKH+Wien+Allgemeines+Krankenhaus"><div>AKH Wien<small>Großes Krankenhaus mit Notaufnahme</small></div><span class="go">Karte</span></a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Polizeiinspektion+Wien+in+meiner+N%C3%A4he"><div>Polizei in meiner Nähe<small>Nächste Polizeiinspektion</small></div><span class="go">Karte</span></a>
+<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Apotheke+in+meiner+N%C3%A4he+Wien"><div>Apotheke in meiner Nähe<small>Medikamente und Pflaster</small></div><span class="go">Karte</span></a>
+</div>
+
+<h2>Packliste</h2>
+<div class="chk" id="chk"></div>
+
+<div class="note">Führe immer eine Kopie deines Ausweises mit dir. Speichere die Nummer der Lehrerin und die Adresse der Unterkunft auf dem Handy.</div>
+</main>
+
+<script>
+var FIELDS=[
+{id:"lehrerin",l:"Name der Lehrerin / Begleitperson",t:"text"},
+{id:"lehrerin_tel",l:"Telefonnummer der Lehrerin",t:"tel"},
+{id:"hotel",l:"Name des Hotels / der Unterkunft",t:"text"},
+{id:"hotel_adr",l:"Adresse der Unterkunft in Wien",t:"map"},
+{id:"hotel_tel",l:"Telefonnummer der Unterkunft",t:"tel"},
+{id:"prakt",l:"Praktikumsbetrieb (Name und Adresse)",t:"map"},
+{id:"prakt_tel",l:"Ansprechperson Praktikum (Telefon)",t:"tel"},
+{id:"notfall_tel",l:"Notfallkontakt Eltern / Familie (Telefon)",t:"tel"},
+{id:"reise",l:"Reisedaten / Zug- oder Flugnummer",t:"text"}
+];
+var ITEMS=["Reisepass / Personalausweis (gültig)","Europäische Krankenversicherungskarte oder Reiseversicherung","Reisetickets und Unterkunftsbuchung (gedruckt oder auf dem Handy)","Bankkarte und etwas Bargeld in Euro","Schülerausweis / Studentenausweis (für Ermäßigungen)","Mobiltelefon mit Ladegerät und Powerbank","Persönliche Medikamente und einfache Pflaster","Warme, bequeme Kleidung passend zum Wetter","Bequeme Schuhe für lange Spaziergänge","Kleiner Regenschirm oder Regenjacke","Wiederbefüllbare Wasserflasche (Wiener Leitungswasser ist trinkbar)","Wichtige Hygieneartikel"];
+var store={};
+try{store=JSON.parse(localStorage.getItem("wien")||"{}")||{}}catch(e){store={}}
+function save(){try{localStorage.setItem("wien",JSON.stringify(store))}catch(e){}}
+function setBtn(a,href){if(href){a.href=href;a.removeAttribute("aria-disabled")}else{a.removeAttribute("href");a.setAttribute("aria-disabled","true")}}
+var box=document.getElementById("fields");
+FIELDS.forEach(function(f){
+ var d=document.createElement("div");d.className="field";
+ var lab=document.createElement("label");lab.htmlFor=f.id;lab.textContent=f.l;d.appendChild(lab);
+ var r=document.createElement("div");r.className="row";
+ var i=document.createElement("input");i.id=f.id;i.type=f.t==="tel"?"tel":"text";
+ if(f.t==="tel"){i.inputMode="tel";i.placeholder="+43 ..."}
+ i.value=store[f.id]||"";r.appendChild(i);
+ var b=null;
+ if(f.t!=="text"){b=document.createElement("a");b.className="btn";b.textContent=f.t==="tel"?"Anrufen":"Karte";if(f.t==="map")b.target="_blank";b.rel="noopener";r.appendChild(b)}
+ function upd(){var v=i.value.trim();if(!b)return;
+  if(f.t==="tel"){setBtn(b,v?"tel:"+v.replace(/[^+\d]/g,""):"")}
+  else{var q=v;if(f.id==="hotel_adr"&&(store.hotel||"")&&v)q=store.hotel+", "+v;setBtn(b,v?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q.indexOf("Wien")<0?q+", Wien":q):"")}}
+ i.addEventListener("input",function(){store[f.id]=i.value;save();upd();if(f.id==="hotel"){var h=document.getElementById("hotel_adr");if(h)h.dispatchEvent(new Event("input"))}});
+ d.appendChild(r);box.appendChild(d);upd();
+});
+var START=1400;
+var bud=Array.isArray(store.budget)?store.budget:[];
+var elLeft=document.getElementById("left"),elHist=document.getElementById("hist"),elAmt=document.getElementById("amt"),elNote=document.getElementById("note");
+function eur(n){return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
+function renderBud(){
+ var sum=0;bud.forEach(function(e){sum+=e.a});
+ var left=Math.round((START+sum)*100)/100;
+ elLeft.textContent=eur(left);elLeft.className=left<0?"neg":"";
+ elHist.innerHTML="";
+ if(!bud.length){var li0=document.createElement("li");li0.textContent="Noch keine Einträge.";elHist.appendChild(li0)}
+ for(var k=bud.length-1;k>=0;k--){(function(k){
+  var e=bud[k],li=document.createElement("li"),d=document.createElement("div"),b=document.createElement("b"),x=document.createElement("button");
+  d.className="d";d.textContent=e.n||(e.a<0?"Ausgabe":"Eingang");
+  var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});d.appendChild(s);
+  b.textContent=(e.a<0?"−":"+")+eur(Math.abs(e.a));
+  x.type="button";x.textContent="Löschen";x.setAttribute("aria-label","Eintrag löschen");
+  x.addEventListener("click",function(){bud.splice(k,1);store.budget=bud;save();renderBud()});
+  li.appendChild(d);li.appendChild(b);li.appendChild(x);elHist.appendChild(li);
+ })(k)}
+}
+function addEntry(a){
+ if(!isFinite(a)||a===0)return;
+ bud.push({a:Math.round(a*100)/100,n:elNote.value.trim(),t:Date.now()});
+ store.budget=bud;save();elNote.value="";elAmt.value="";renderBud();
+}
+function readAmt(){var v=parseFloat(elAmt.value.replace(",","."));return isFinite(v)?Math.abs(v):0}
+[5,10,15,20].forEach(function(n){
+ var q=document.createElement("button");q.type="button";q.textContent="−"+n+" €";
+ q.addEventListener("click",function(){addEntry(-n)});
+ document.getElementById("quick").appendChild(q);
+});
+document.getElementById("sub").addEventListener("click",function(){addEntry(-readAmt())});
+document.getElementById("plus").addEventListener("click",function(){addEntry(readAmt())});
+renderBud();
+var plan=Array.isArray(store.plan)?store.plan:[];
+var pd=document.getElementById("pd"),pt=document.getElementById("pt"),pn=document.getElementById("pn"),pp=document.getElementById("pp"),plist=document.getElementById("plist");
+function renderPlan(){
+ plist.innerHTML="";
+ if(!plan.length){var p0=document.createElement("p");p0.className="sub";p0.textContent="Noch keine Einträge.";plist.appendChild(p0);return}
+ var items=plan.map(function(e,i){return {e:e,i:i}});
+ items.sort(function(a,b){var x=(a.e.d||"9999")+(a.e.t||"99:99"),y=(b.e.d||"9999")+(b.e.t||"99:99");return x<y?-1:x>y?1:0});
+ var last=null;
+ items.forEach(function(o){
+  var e=o.e;
+  if(e.d!==last){last=e.d;var h=document.createElement("div");h.className="day";
+   h.textContent=e.d?new Date(e.d+"T00:00").toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"}):"Ohne Datum";plist.appendChild(h)}
+  var r=document.createElement("div");r.className="it";
+  var t=document.createElement("span");t.className="t";t.textContent=e.t||"–";
+  var d=document.createElement("div");d.className="d";d.textContent=e.n;
+  if(e.p){var s=document.createElement("small");s.textContent=e.p;d.appendChild(s)}
+  r.appendChild(t);r.appendChild(d);
+  if(e.p){var m=document.createElement("a");m.className="btn";m.textContent="Karte";m.target="_blank";m.rel="noopener";m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.p);r.appendChild(m)}
+  var x=document.createElement("button");x.type="button";x.textContent="Löschen";x.setAttribute("aria-label","Eintrag löschen");
+  x.addEventListener("click",function(){plan.splice(o.i,1);store.plan=plan;save();renderPlan()});
+  r.appendChild(x);plist.appendChild(r);
+ });
+}
+document.getElementById("padd").addEventListener("click",function(){
+ if(!pn.value.trim()){pn.focus();return}
+ plan.push({d:pd.value,t:pt.value,n:pn.value.trim(),p:pp.value.trim()});
+ store.plan=plan;save();pn.value="";pp.value="";pt.value="";renderPlan();
+});
+renderPlan();
+var MED=[{id:"m_name",l:"Vor- und Nachname"},{id:"m_geb",l:"Geburtsdatum"},{id:"m_blut",l:"Blutgruppe"},{id:"m_all",l:"Allergien"},{id:"m_med",l:"Regelmäßige Medikamente"},{id:"m_krank",l:"Vorerkrankungen"},{id:"m_vers",l:"Krankenversicherung / EHIC-Nummer"},{id:"m_kname",l:"Notfallkontakt (Name)"},{id:"m_ktel",l:"Notfallkontakt (Telefon)",tel:true}];
+var medBox=document.getElementById("med");
+MED.forEach(function(f){
+ var d=document.createElement("div");d.className="field";
+ var lab=document.createElement("label");lab.htmlFor=f.id;lab.textContent=f.l;d.appendChild(lab);
+ var i=document.createElement("input");i.id=f.id;i.type=f.tel?"tel":"text";i.style.width="100%";
+ if(f.tel){i.inputMode="tel";i.placeholder="+49 ..."}
+ i.value=store[f.id]||"";
+ i.addEventListener("input",function(){store[f.id]=i.value;save()});
+ d.appendChild(i);medBox.appendChild(d);
+});
+var emBtn=document.getElementById("emBtn"),emView=document.getElementById("emView");
+function callBtn(txt,num){var a=document.createElement("a");a.className="btn";a.style.padding="12px 14px";a.textContent=txt;a.href="tel:"+num;return a}
+function buildEm(){
+ emView.innerHTML="";
+ var h=document.createElement("h3");h.textContent="Notfallansicht";h.style.margin="0 0 10px";emView.appendChild(h);
+ var dl=document.createElement("dl");dl.style.margin="0";var any=false;
+ MED.forEach(function(f){var v=(store[f.id]||"").trim();if(!v)return;any=true;
+  var dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=f.l;dd.textContent=v;dl.appendChild(dt);dl.appendChild(dd)});
+ if(any){emView.appendChild(dl)}else{var p=document.createElement("p");p.textContent="Noch nichts eingetragen.";emView.appendChild(p)}
+ var r=document.createElement("div");r.className="row";
+ r.appendChild(callBtn("112 anrufen","112"));
+ var tel=(store.m_ktel||"").replace(/[^+\d]/g,"");
+ if(tel)r.appendChild(callBtn("Kontakt anrufen",tel));
+ emView.appendChild(r);
+}
+emBtn.addEventListener("click",function(){
+ if(emView.hidden){buildEm();emView.hidden=false;emBtn.textContent="Notfallansicht schließen"}
+ else{emView.hidden=true;emBtn.textContent="Notfallansicht öffnen"}
+});
+var rb=document.getElementById("reset"),armed=false;
+rb.addEventListener("click",function(){if(!armed){armed=true;rb.textContent="Wirklich alles löschen? Nochmal tippen";setTimeout(function(){armed=false;rb.textContent="Meine Daten löschen"},4000);return}
+ try{localStorage.removeItem("wien")}catch(e){}location.reload()});
+var c=document.getElementById("chk");
+var done=store.chk||{};
+ITEMS.forEach(function(t,n){
+ var l=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span");
+ i.type="checkbox";i.checked=!!done[n];s.textContent=t;
+ i.addEventListener("change",function(){done[n]=i.checked;store.chk=done;save()});
+ l.appendChild(i);l.appendChild(s);c.appendChild(l);
+});
+</script>
+</body>
+</html>
