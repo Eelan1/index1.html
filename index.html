@@ -65,15 +65,48 @@ button.btn{border:0;font:inherit;font-weight:600;cursor:pointer;padding:10px 14p
 #plist small{color:var(--muted);display:block}
 #plist .it .btn{padding:8px 12px}
 #plist button{font:inherit;cursor:pointer;padding:6px 10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400;border-radius:4px}
-a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{flex:1;min-width:0;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cats span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.9rem}
+.daily.over{color:var(--red);font-weight:600}
+.who{font-size:clamp(2.4rem,11vw,4.5rem);font-weight:800;line-height:1.05;color:var(--red);overflow-wrap:anywhere;margin:8px 0 6px}
+textarea{width:100%;min-height:200px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);resize:vertical}
+.tl{position:relative;margin:18px 0 0 10px;padding-left:20px;border-left:3px solid var(--red)}
+.tl .v{position:relative;padding:0 0 18px}
+.tl .v::before{content:"";position:absolute;left:-31px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--surface)}
+.tl .v b{display:block;overflow-wrap:anywhere}
+.tl small{color:var(--muted);display:block}
+.tl .acts{display:flex;gap:8px;margin-top:8px}
+.tl .btn{padding:6px 12px}
+.bud .tl button{font:inherit;cursor:pointer;padding:6px 10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+#nlist .n{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}
+#nlist small{color:var(--muted);display:block}
+#nlist p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+#nlist .acts{display:flex;gap:8px}
+.bud #nlist button{font:inherit;cursor:pointer;padding:6px 10px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+a:focus-visible,input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
+<section id="nameBox" class="bud" style="margin-bottom:16px">
+<label for="nameIn" style="display:block;font-weight:800;font-size:1.3rem;margin-bottom:4px">Wie heißt du?</label>
+<p class="sub" style="margin-bottom:10px">Dein Name erscheint danach groß oben auf dem Bildschirm.</p>
+<div class="row"><input id="nameIn" type="text" autocomplete="name" placeholder="Vor- und Nachname"><button id="nameOk" type="button" style="flex:none">Bestätigen</button></div>
+</section>
+<div id="who" hidden>
+<div class="who" id="whoName"></div>
+<button id="whoChange" class="btn" type="button" style="font-size:.85rem;padding:6px 12px">Namen ändern</button>
+</div>
 <h1>Reise nach Wien</h1>
 <p class="sub">Notrufe, Kontakte und Packliste an einem Ort.</p>
 
 <a class="sos" href="tel:112"><div>112 Euronotruf<br><span>Rund um die Uhr erreichbar</span></div><b>Anrufen</b></a>
+<div class="row" style="flex-wrap:wrap;margin-bottom:6px">
+<a id="home" class="btn" target="_blank" rel="noopener" title="Trage zuerst die Adresse der Unterkunft ein" style="flex:1 1 200px;padding:14px 16px;text-align:center">Zur Unterkunft</a>
+<button id="share" class="btn" type="button" style="flex:1 1 200px;padding:14px 16px">Standort teilen</button>
+</div>
+<p id="shareMsg" class="sub" aria-live="polite" style="margin:6px 0 0">Zur Unterkunft: Trage unten bei Meine Daten die Adresse ein.</p>
 
 <h2>Notrufnummern in Wien</h2>
 <div class="num">
@@ -84,6 +117,18 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <a href="tel:1450"><b>1450</b><div>Gesundheitsberatung<small>Sofortige Beratung am Telefon</small></div></a>
 </div>
 
+<h2>Meine Daten</h2>
+<p class="sub">Deine Eingaben bleiben nur auf deinem Gerät. Andere Personen sehen sie nicht. Telefonnummern werden zum Anrufknopf, Adressen zum Kartenknopf.</p>
+<div id="fields"></div>
+
+<div class="note">Führe immer eine Kopie deines Ausweises mit dir. Speichere die Nummer der Lehrerin und die Adresse der Unterkunft auf dem Handy.</div>
+
+<h2>Notfallprofil</h2>
+<p class="sub">Für den Fall, dass du nicht sprechen kannst. Die Angaben bleiben nur auf deinem Gerät.</p>
+<div id="med"></div>
+<p><button id="emBtn" class="btn" type="button">Notfallansicht öffnen</button></p>
+<div id="emView" class="em" hidden></div>
+
 <h2>Reiseplan</h2>
 <div class="bud">
 <div class="row"><input id="pd" type="date" aria-label="Datum"><input id="pt" type="time" aria-label="Uhrzeit"></div>
@@ -91,15 +136,6 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <div class="row"><input id="pp" type="text" placeholder="Ort oder Adresse (für die Karte)" aria-label="Ort"></div>
 <div class="row"><button id="padd" type="button">Eintrag hinzufügen</button></div>
 <div id="plist"></div>
-</div>
-
-<h2>Reisekasse</h2>
-<div class="bud">
-<div class="left"><small>Übrig von 1.400 €</small><b id="left">1.400,00 €</b></div>
-<div class="quick" id="quick"></div>
-<div class="row"><input id="amt" type="text" inputmode="decimal" placeholder="Betrag in €" aria-label="Betrag in Euro"><input id="note" type="text" placeholder="Wofür? (optional)" aria-label="Wofür"></div>
-<div class="row"><button id="sub" type="button">Abziehen</button><button id="plus" type="button" class="alt">Hinzufügen</button></div>
-<ul id="hist"></ul>
 </div>
 
 <h2>Verkehr in Wien</h2>
@@ -110,16 +146,18 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 </div>
 <div class="note">Kaufe dein Ticket vor der Fahrt. Papiertickets musst du vor dem Einsteigen entwerten. Nimm den Schülerausweis mit und frage nach Ermäßigungen. Aktuelle Preise findest du auf wienerlinien.at.</div>
 
-<h2>Meine Daten</h2>
-<p class="sub">Deine Eingaben bleiben nur auf deinem Gerät. Andere Personen sehen sie nicht. Telefonnummern werden zum Anrufknopf, Adressen zum Kartenknopf.</p>
-<div id="fields"></div>
-<p><button id="reset" class="btn" type="button" style="padding:10px 14px;border:0;font:inherit;cursor:pointer">Meine Daten löschen</button></p>
-
-<h2>Notfallprofil</h2>
-<p class="sub">Für den Fall, dass du nicht sprechen kannst. Die Angaben bleiben nur auf deinem Gerät.</p>
-<div id="med"></div>
-<p><button id="emBtn" class="btn" type="button">Notfallansicht öffnen</button></p>
-<div id="emView" class="em" hidden></div>
+<h2>Reisekasse</h2>
+<div class="bud">
+<div class="left"><small>Übrig von 1.400 €</small><b id="left">1.400,00 €</b></div>
+<div class="row" style="align-items:center;margin-top:12px"><label for="days" style="font-weight:600">Reisetage</label><input id="days" type="text" inputmode="numeric" placeholder="z. B. 5" style="max-width:6rem;flex:none"></div>
+<p id="daily" class="sub daily" aria-live="polite" style="margin:8px 0 0"></p>
+<div class="quick" id="quick"></div>
+<div class="row"><select id="cat" aria-label="Kategorie"><option>Essen</option><option>Verkehr</option><option>Geschenke</option><option>Sonstiges</option></select></div>
+<div class="row"><input id="amt" type="text" inputmode="decimal" placeholder="Betrag in €" aria-label="Betrag in Euro"><input id="note" type="text" placeholder="Wofür? (optional)" aria-label="Wofür"></div>
+<div class="row"><button id="sub" type="button">Abziehen</button><button id="plus" type="button" class="alt">Hinzufügen</button></div>
+<div class="cats" id="cats"></div>
+<ul id="hist"></ul>
+</div>
 
 <h2>Wichtige Orte</h2>
 <div class="places">
@@ -133,7 +171,23 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <h2>Packliste</h2>
 <div class="chk" id="chk"></div>
 
-<div class="note">Führe immer eine Kopie deines Ausweises mit dir. Speichere die Nummer der Lehrerin und die Adresse der Unterkunft auf dem Handy.</div>
+<h2>Besuchte Orte</h2>
+<div class="bud">
+<p class="sub" style="margin-top:0">Trage ein, wo du schon warst. So entsteht deine Spur durch Wien.</p>
+<div class="row"><input id="vn" type="text" placeholder="Ort, z. B. Schloss Schönbrunn" aria-label="Ort"></div>
+<div class="row"><input id="vt" type="text" placeholder="Notiz (optional)" aria-label="Notiz"></div>
+<div class="row"><button id="vadd" type="button">Ort hinzufügen</button></div>
+<div id="vlist" class="tl"></div>
+<a id="vroute" class="btn" target="_blank" rel="noopener" style="display:none;padding:12px 14px;margin-top:10px">Ganze Route auf der Karte</a>
+</div>
+
+<h2>Notizbuch</h2>
+<div class="bud">
+<textarea id="nb" placeholder="Schreibe hier eine neue Notiz. Danach tippe auf Notiz speichern, um eine neue zu beginnen." aria-label="Neue Notiz"></textarea>
+<div class="row" style="margin-top:8px"><button id="nbSave" type="button">Notiz speichern</button></div>
+<div id="nlist"></div>
+</div>
+
 </main>
 
 <script>
@@ -172,17 +226,32 @@ FIELDS.forEach(function(f){
 var START=1400;
 var bud=Array.isArray(store.budget)?store.budget:[];
 var elLeft=document.getElementById("left"),elHist=document.getElementById("hist"),elAmt=document.getElementById("amt"),elNote=document.getElementById("note");
+var CATS=["Essen","Verkehr","Geschenke","Sonstiges"];
+var elDays=document.getElementById("days");
+elDays.value=store.days||"";
+elDays.addEventListener("input",function(){store.days=elDays.value;save();renderMeta()});
+function dayKey(t){var d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()}
+function renderMeta(){
+ var tot={};CATS.forEach(function(c){tot[c]=0});
+ var today=0,key=dayKey(Date.now());
+ bud.forEach(function(e){if(e.a<0){var c=e.c&&tot.hasOwnProperty(e.c)?e.c:"Sonstiges";tot[c]+=-e.a;if(dayKey(e.t)===key)today+=-e.a}});
+ var cb=document.getElementById("cats");cb.innerHTML="";
+ CATS.forEach(function(c){if(tot[c]>0){var s=document.createElement("span");s.textContent=c+" "+eur(tot[c]);cb.appendChild(s)}});
+ var dn=parseInt(elDays.value,10),dl=document.getElementById("daily");
+ if(dn>0){var per=START/dn;dl.textContent="Pro Tag: "+eur(per)+". Heute ausgegeben: "+eur(today)+".";dl.className=today>per?"sub daily over":"sub daily"}
+ else{dl.textContent="Gib die Anzahl der Reisetage ein, dann siehst du dein Tagesbudget.";dl.className="sub daily"}
+}
 function eur(n){return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
 function renderBud(){
  var sum=0;bud.forEach(function(e){sum+=e.a});
  var left=Math.round((START+sum)*100)/100;
- elLeft.textContent=eur(left);elLeft.className=left<0?"neg":"";
+ elLeft.textContent=eur(left);elLeft.className=left<0?"neg":"";renderMeta();
  elHist.innerHTML="";
  if(!bud.length){var li0=document.createElement("li");li0.textContent="Noch keine Einträge.";elHist.appendChild(li0)}
  for(var k=bud.length-1;k>=0;k--){(function(k){
   var e=bud[k],li=document.createElement("li"),d=document.createElement("div"),b=document.createElement("b"),x=document.createElement("button");
   d.className="d";d.textContent=e.n||(e.a<0?"Ausgabe":"Eingang");
-  var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});d.appendChild(s);
+  var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+(e.c?", "+e.c:"");d.appendChild(s);
   b.textContent=(e.a<0?"−":"+")+eur(Math.abs(e.a));
   x.type="button";x.textContent="Löschen";x.setAttribute("aria-label","Eintrag löschen");
   x.addEventListener("click",function(){bud.splice(k,1);store.budget=bud;save();renderBud()});
@@ -191,7 +260,7 @@ function renderBud(){
 }
 function addEntry(a){
  if(!isFinite(a)||a===0)return;
- bud.push({a:Math.round(a*100)/100,n:elNote.value.trim(),t:Date.now()});
+ bud.push({a:Math.round(a*100)/100,n:elNote.value.trim(),c:a<0?document.getElementById("cat").value:"",t:Date.now()});
  store.budget=bud;save();elNote.value="";elAmt.value="";renderBud();
 }
 function readAmt(){var v=parseFloat(elAmt.value.replace(",","."));return isFinite(v)?Math.abs(v):0}
@@ -262,9 +331,97 @@ emBtn.addEventListener("click",function(){
  if(emView.hidden){buildEm();emView.hidden=false;emBtn.textContent="Notfallansicht schließen"}
  else{emView.hidden=true;emBtn.textContent="Notfallansicht öffnen"}
 });
-var rb=document.getElementById("reset"),armed=false;
-rb.addEventListener("click",function(){if(!armed){armed=true;rb.textContent="Wirklich alles löschen? Nochmal tippen";setTimeout(function(){armed=false;rb.textContent="Meine Daten löschen"},4000);return}
- try{localStorage.removeItem("wien")}catch(e){}location.reload()});
+var $=function(i){return document.getElementById(i)};
+var nameBox=$("nameBox"),nameIn=$("nameIn"),who=$("who"),whoName=$("whoName");
+function showName(){
+ var nm=(store.name||"").trim(),ok=!!(store.nameOk&&nm);
+ nameBox.hidden=ok;who.hidden=!ok;whoName.textContent=ok?nm:"";
+}
+nameIn.value=store.name||"";
+$("nameOk").addEventListener("click",function(){
+ var v=nameIn.value.trim();if(!v){nameIn.focus();return}
+ store.name=v;store.nameOk=true;save();showName();
+});
+nameIn.addEventListener("keydown",function(e){if(e.key==="Enter")$("nameOk").click()});
+$("whoChange").addEventListener("click",function(){store.nameOk=false;save();nameIn.value=store.name||"";showName();nameIn.focus()});
+showName();
+function updHome(){
+ var adr=(store.hotel_adr||"").trim(),nm=(store.hotel||"").trim();
+ var q=nm&&adr?nm+", "+adr:(adr||nm);
+ if(q&&q.toLowerCase().indexOf("wien")<0)q+=", Wien";
+ setBtn($("home"),q?"https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+encodeURIComponent(q):"");
+}
+$("fields").addEventListener("input",updHome);
+updHome();
+function waNum(v){v=(v||"").replace(/[^+\d]/g,"");if(v.indexOf("00")===0)v="+"+v.slice(2);return v.charAt(0)==="+"&&v.length>8?v.slice(1):""}
+$("share").addEventListener("click",function(){
+ var msg=$("shareMsg");msg.innerHTML="";
+ if(!navigator.geolocation){msg.textContent="Dein Gerät kann den Standort nicht ermitteln.";return}
+ msg.textContent="Standort wird ermittelt ...";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  var url="https://www.google.com/maps/search/?api=1&query="+pos.coords.latitude+","+pos.coords.longitude;
+  var nm=(store.name||"").trim();
+  var enc=encodeURIComponent((nm?nm+": ":"")+"Hier bin ich gerade: "+url);
+  msg.textContent="Standort gefunden. Tippe auf Senden:";
+  msg.appendChild(document.createElement("br"));
+  var mk=function(label,href){var a=document.createElement("a");a.className="btn";a.style.cssText="padding:8px 12px;margin:6px 8px 0 0";a.textContent=label;a.href=href;a.target="_blank";a.rel="noopener";msg.appendChild(a)};
+  var num=waNum(store.lehrerin_tel);
+  if(num)mk("An die Lehrerin senden","https://wa.me/"+num+"?text="+enc);
+  mk("Per WhatsApp senden","https://wa.me/?text="+enc);
+ },function(){msg.textContent="Der Standort ist nicht verfügbar. Erlaube den Standortzugriff im Browser und versuche es noch einmal."},{enableHighAccuracy:true,timeout:15000});
+});
+var vis=Array.isArray(store.visited)?store.visited:[];
+var vn=$("vn"),vt=$("vt"),vlist=$("vlist"),vroute=$("vroute");
+function renderVis(){
+ vlist.innerHTML="";
+ vlist.style.display=vis.length?"":"none";
+ vis.forEach(function(e,k){
+  var v=document.createElement("div");v.className="v";
+  var b=document.createElement("b");b.textContent=e.n;v.appendChild(b);
+  var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});v.appendChild(s);
+  if(e.o){var p=document.createElement("div");p.textContent=e.o;p.style.overflowWrap="anywhere";v.appendChild(p)}
+  var a=document.createElement("div");a.className="acts";
+  var m=document.createElement("a");m.className="btn";m.textContent="Karte";m.target="_blank";m.rel="noopener";m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.n);a.appendChild(m);
+  var x=document.createElement("button");x.type="button";x.textContent="Löschen";x.setAttribute("aria-label","Ort löschen");
+  x.addEventListener("click",function(){vis.splice(k,1);store.visited=vis;save();renderVis()});
+  a.appendChild(x);v.appendChild(a);vlist.appendChild(v);
+ });
+ if(vis.length>1){
+  var names=vis.slice(-11).map(function(e){return e.n}),mid=names.slice(1,-1);
+  var u="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(names[0])+"&destination="+encodeURIComponent(names[names.length-1]);
+  if(mid.length)u+="&waypoints="+mid.map(encodeURIComponent).join("%7C");
+  vroute.href=u;vroute.style.display="inline-flex";
+ }else{vroute.style.display="none"}
+}
+$("vadd").addEventListener("click",function(){
+ var n=vn.value.trim();if(!n){vn.focus();return}
+ vis.push({n:n,o:vt.value.trim(),t:Date.now()});store.visited=vis;save();vn.value="";vt.value="";renderVis();
+});
+renderVis();
+var nb=$("nb"),nlist=$("nlist");
+var notes=Array.isArray(store.notesList)?store.notesList:[];
+if(!notes.length&&(store.notes||"").trim()){notes.push({x:store.notes.trim(),t:Date.now()});store.notesList=notes;store.notes="";save()}
+nb.value=store.draft||"";
+nb.addEventListener("input",function(){store.draft=nb.value;save()});
+function renderNotes(){
+ nlist.innerHTML="";
+ for(var k=notes.length-1;k>=0;k--){(function(k){
+  var e=notes[k],d=document.createElement("div");d.className="n";
+  var s=document.createElement("small");s.textContent=new Date(e.t).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});d.appendChild(s);
+  var p=document.createElement("p");p.textContent=e.x;d.appendChild(p);
+  var a=document.createElement("div");a.className="acts";
+  var ed=document.createElement("button");ed.type="button";ed.textContent="Bearbeiten";
+  ed.addEventListener("click",function(){nb.value=e.x+(nb.value.trim()?"\n\n"+nb.value:"");store.draft=nb.value;notes.splice(k,1);store.notesList=notes;save();renderNotes();nb.focus()});
+  var x=document.createElement("button");x.type="button";x.textContent="Löschen";x.setAttribute("aria-label","Notiz löschen");
+  x.addEventListener("click",function(){notes.splice(k,1);store.notesList=notes;save();renderNotes()});
+  a.appendChild(ed);a.appendChild(x);d.appendChild(a);nlist.appendChild(d);
+ })(k)}
+}
+$("nbSave").addEventListener("click",function(){
+ var v=nb.value.trim();if(!v){nb.focus();return}
+ notes.push({x:v,t:Date.now()});store.notesList=notes;store.draft="";save();nb.value="";renderNotes();nb.focus();
+});
+renderNotes();
 var c=document.getElementById("chk");
 var done=store.chk||{};
 ITEMS.forEach(function(t,n){
